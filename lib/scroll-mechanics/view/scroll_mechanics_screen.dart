@@ -132,13 +132,13 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                  tab.label,
-                  style: TextStyle(
-                    color: tab.index == currentTab
-                        ? Colors.white
-                        : Colors.white.withOpacity(0.4),
-                  ),
-                )
+                      tab.label,
+                      style: TextStyle(
+                        color: tab.index == currentTab
+                            ? Colors.white
+                            : Colors.white.withOpacity(0.4),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -152,54 +152,88 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
       body: CustomScrollView(
         controller: scrollController,
         slivers: [
-          SliverAppBar(
-            pinned: true,
-            floating: true,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
-            elevation: 0,
-            title: const LynoTitleBar(),
-            expandedHeight: expandedToolbarHeight,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Image.network(
-                'https://variety.com/wp-content/uploads/2025/05/Alex_Warren-PC_-Jimmy-Fontaine-e1747781408856.jpg',
-                fit: BoxFit.cover,
+          SliverMainAxisGroup(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                // floating: true,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
+                elevation: 0,
+                title: const LynoTitleBar(),
+                expandedHeight: expandedToolbarHeight,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: Image.network(
+                    'https://variety.com/wp-content/uploads/2025/05/Alex_Warren-PC_-Jimmy-Fontaine-e1747781408856.jpg',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: TabBarHeader(
+                  onTap: (int index) async {
+                    isOnScrollLocked = true;
+                    final newTab = index;
+                    final targetOffset = sectionOffsets[index];
+
+                    if (newTab != currentTab && targetOffset != null) {
+                      currentTab = newTab;
+                      await scrollController.animateTo(
+                        targetOffset - kCollapsedFixedHeight,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.bounceIn,
+                      );
+                    }
+                    isOnScrollLocked = false;
+                  },
+                  tabController: tabController,
+                  tabs: tabs,
+                ),
+              ),
+              _buildSectionMarker(Sections.forYou),
+              _buildList(Sections.forYou),
+              _buildDivider(),
+              _buildSectionMarker(Sections.featured),
+              _buildList(Sections.featured),
+              _buildDivider(),
+              _buildSectionMarker(Sections.scenes),
+              _buildList(Sections.scenes),
+              _buildDivider(),
+              _buildSectionMarker(Sections.voices),
+              _buildList(Sections.voices),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 400,
+              child: Image.network(
+                'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
+                fit: BoxFit.contain,
               ),
             ),
           ),
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: TabBarHeader(
-              onTap: (int index) async {
-                isOnScrollLocked = true;
-                final newTab = index;
-                final targetOffset = sectionOffsets[index];
-
-                if (newTab != currentTab && targetOffset != null) {
-                  currentTab = newTab;
-                  await scrollController.animateTo(
-                    targetOffset - kCollapsedFixedHeight,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.bounceIn,
-                  );
-                }
-                isOnScrollLocked = false;
-              },
-              tabController: tabController,
-              tabs: tabs,
+          const SliverToBoxAdapter(
+            child: Center(
+              child: Text(
+                'Music is Life',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
-          _buildSectionMarker(Sections.forYou),
-          _buildList(Sections.forYou),
-          _buildDivider(),
-          _buildSectionMarker(Sections.featured),
-          _buildList(Sections.featured),
-          _buildDivider(),
-          _buildSectionMarker(Sections.scenes),
-          _buildList(Sections.scenes),
-          _buildDivider(),
-          _buildSectionMarker(Sections.voices),
-          _buildList(Sections.voices),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 400,
+              child: Image.network(
+                'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
         ],
       ),
     );
