@@ -4,6 +4,7 @@ import 'package:tabbed_list_scroll/scroll-mechanics/data/artist_object.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/music_object.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/scroll_mechanics.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/widgets/artist_tile_card.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/widgets/featured_carousal.dart';
 
 import 'package:tabbed_list_scroll/scroll-mechanics/widgets/lyno_title_bar.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/widgets/music_grid_card.dart';
@@ -289,17 +290,8 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
             return MusicGridCard(musicObject: musicObject);
           },
         ),
-        Sections.featured => SliverToBoxAdapter(
-          child: SizedBox(
-            height: 300,
-            child: PageView.builder(
-              itemCount: kMusicObjects.length,
-              itemBuilder: (context, index) {
-                final musicObject = kMusicObjects[index];
-                return MusicGridCard(musicObject: musicObject);
-              },
-            ),
-          ),
+        Sections.featured => const SliverToBoxAdapter(
+          child: FeaturedCarousal(),
         ),
         Sections.scenes => SliverList.separated(
           separatorBuilder: (context, index) => const SizedBox(height: 16),
