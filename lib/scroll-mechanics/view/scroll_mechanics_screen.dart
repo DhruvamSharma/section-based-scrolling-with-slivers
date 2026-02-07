@@ -1,13 +1,24 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/data/artist_object.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/data/music_object.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/scroll_mechanics.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/widgets/artist_tile_card.dart';
 
-import 'package:tabbed_list_scroll/scroll-mechanics/widgets/account_card.dart';
-import 'package:tabbed_list_scroll/scroll-mechanics/widgets/insight_card.dart';
-import 'package:tabbed_list_scroll/scroll-mechanics/widgets/investment_ticker.dart';
-import 'package:tabbed_list_scroll/scroll-mechanics/widgets/transaction_tile.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/widgets/lyno_title_bar.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/widgets/music_grid_card.dart';
 
-const double kTabBarHeight = kTextTabBarHeight * 2;
+const double kTabBarHeight = kTextTabBarHeight * 1;
+
+enum Sections {
+  forYou(label: 'For You'),
+  featured(label: 'Featured'),
+  scenes(label: 'Scenes'),
+  voices(label: 'Voices');
+
+  const Sections({required this.label});
+  final String label;
+}
 
 class ScrollMechanicsScreen extends StatefulWidget {
   const ScrollMechanicsScreen({super.key});
@@ -21,22 +32,21 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
   late TabController tabController;
   final ScrollController scrollController = ScrollController();
   int currentTab = 0;
+  static const double expandedToolbarHeight = 230;
+  static const double kCollapsedFixedHeight =
+      kTextTabBarHeight * 2 + kToolbarHeight;
+  static const double kExpandedFixedHeight =
+      kTextTabBarHeight * 2 + kToolbarHeight + expandedToolbarHeight;
+
+  bool isOnScrollLocked = false;
 
   /// section index → scroll offset
   final Map<int, double> sectionOffsets = {};
-  final tabs = const [
-    Tab(
-      child: Text('ACCOUNTS'),
-    ),
-    Tab(
-      child: Text('TRANSACTIONS'),
-    ),
-    Tab(
-      child: Text('INSIGHTS'),
-    ),
-    Tab(
-      child: Text('INVESTMENTS'),
-    ),
+  final tabs = [
+    Tab(text: Sections.forYou.label),
+    Tab(text: Sections.featured.label),
+    Tab(text: Sections.scenes.label),
+    Tab(text: Sections.voices.label),
   ];
 
   @override
@@ -47,18 +57,27 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
   }
 
   void _onScroll() {
+    if (isOnScrollLocked) return;
     final currentOffset = scrollController.offset;
 
     var newTab = currentTab;
 
+    final isScrollingDown =
+        scrollController.position.userScrollDirection ==
+        ScrollDirection.reverse;
+
+    final addedHeight = !isScrollingDown
+        ? kExpandedFixedHeight
+        : kCollapsedFixedHeight;
+
     if (sectionOffsets[3] != null &&
-        currentOffset + kTabBarHeight >= sectionOffsets[3]!) {
+        currentOffset + addedHeight >= sectionOffsets[3]!) {
       newTab = 3;
     } else if (sectionOffsets[2] != null &&
-        currentOffset + kTabBarHeight >= sectionOffsets[2]!) {
+        currentOffset + addedHeight >= sectionOffsets[2]!) {
       newTab = 2;
     } else if (sectionOffsets[1] != null &&
-        currentOffset + kTabBarHeight >= sectionOffsets[1]!) {
+        currentOffset + addedHeight >= sectionOffsets[1]!) {
       newTab = 1;
     } else {
       newTab = 0;
@@ -80,53 +99,107 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF050510), // Deep space blue/black
+      floatingActionButton: PopupMenuButton(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        onSelected: (Sections section) async {
+          isOnScrollLocked = true;
+          final newTab = section.index;
+          final targetOffset = sectionOffsets[newTab];
+
+          if (newTab != currentTab && targetOffset != null) {
+            currentTab = newTab;
+            tabController.animateTo(newTab);
+            await scrollController.animateTo(
+              targetOffset - kCollapsedFixedHeight,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.bounceIn,
+            );
+          }
+          isOnScrollLocked = false;
+        },
+        itemBuilder: (context) => Sections.values
+            .map(
+              (tab) => PopupMenuItem(
+                value: tab,
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: tab.index == currentTab
+                          ? Colors.white
+                          : Colors.white.withOpacity(0.4),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                  tab.label,
+                  style: TextStyle(
+                    color: tab.index == currentTab
+                        ? Colors.white
+                        : Colors.white.withOpacity(0.4),
+                  ),
+                )
+                  ],
+                ),
+              ),
+            )
+            .toList(),
+        icon: const CircleAvatar(
+          radius: 20,
+          child: Icon(Icons.music_note_sharp),
+        ),
+      ),
       body: CustomScrollView(
         controller: scrollController,
         slivers: [
-          SliverPersistentHeader(
+          SliverAppBar(
             pinned: true,
-            delegate: _TabBarHeader(
-              TabBar(
-                controller: tabController,
-                tabs: tabs,
-                tabAlignment: TabAlignment.start,
-                isScrollable: true,
-                labelColor: const Color(0xFF00E5FF), // Cyan accent
-                unselectedLabelColor: Colors.white60,
-                indicatorColor: const Color(0xFF00E5FF),
-                indicatorSize: TabBarIndicatorSize.label,
-                dividerColor: Colors.transparent,
-                onTap: (int index) {
-                  // ... existing logic ...
-                  final newTab = index;
-                  final targetOffset = sectionOffsets[index];
-
-                  if (newTab != currentTab && targetOffset != null) {
-                    currentTab = newTab;
-                    unawaited(
-                      scrollController.animateTo(
-                        targetOffset - kTabBarHeight,
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.bounceIn,
-                      ),
-                    );
-                  }
-                },
+            floating: true,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
+            elevation: 0,
+            title: const LynoTitleBar(),
+            expandedHeight: expandedToolbarHeight,
+            flexibleSpace: FlexibleSpaceBar(
+              background: Image.network(
+                'https://variety.com/wp-content/uploads/2025/05/Alex_Warren-PC_-Jimmy-Fontaine-e1747781408856.jpg',
+                fit: BoxFit.cover,
               ),
             ),
           ),
-          _buildSectionMarker(0),
-          _buildList(0),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: TabBarHeader(
+              onTap: (int index) async {
+                isOnScrollLocked = true;
+                final newTab = index;
+                final targetOffset = sectionOffsets[index];
+
+                if (newTab != currentTab && targetOffset != null) {
+                  currentTab = newTab;
+                  await scrollController.animateTo(
+                    targetOffset - kCollapsedFixedHeight,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.bounceIn,
+                  );
+                }
+                isOnScrollLocked = false;
+              },
+              tabController: tabController,
+              tabs: tabs,
+            ),
+          ),
+          _buildSectionMarker(Sections.forYou),
+          _buildList(Sections.forYou),
           _buildDivider(),
-          _buildSectionMarker(1),
-          _buildList(1),
+          _buildSectionMarker(Sections.featured),
+          _buildList(Sections.featured),
           _buildDivider(),
-          _buildSectionMarker(2),
-          _buildList(2),
+          _buildSectionMarker(Sections.scenes),
+          _buildList(Sections.scenes),
           _buildDivider(),
-          _buildSectionMarker(3),
-          _buildList(3),
+          _buildSectionMarker(Sections.voices),
+          _buildList(Sections.voices),
         ],
       ),
     );
@@ -134,74 +207,88 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
 
   SliverToBoxAdapter _buildDivider() {
     return const SliverToBoxAdapter(
-      child: SizedBox(height: 20), // Spacer instead of line
+      child: SizedBox(height: 24), // Airy spacing
     );
   }
 
-  SliverLayoutBuilder _buildSectionMarker(int index) {
+  SliverLayoutBuilder _buildSectionMarker(Sections section) {
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final startOffset = constraints.precedingScrollExtent;
-        if (sectionOffsets[index] != startOffset) {
-          sectionOffsets[index] = startOffset;
+        if (sectionOffsets[section.index] != startOffset) {
+          sectionOffsets[section.index] = startOffset;
         }
-        return const SliverToBoxAdapter(
-          child: SizedBox.shrink(),
+        return SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverToBoxAdapter(
+            child: Text(
+              section.label,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
         );
       },
     );
   }
 
-  SliverList _buildList(int sectionIndex) {
-    final count = sectionIndex == 3? 10: 6; // More transactions
+  SliverPadding _buildList(Sections section) {
+    // Generate dummy content based on index
+    // In a real app, this would come from a model
 
-    return SliverList.builder(
-      itemCount: count,
-      itemBuilder: (context, index) {
-        if (sectionIndex == 0) {
-          // ACCOUNTS: Credit Card Style
-          return AccountCard(index: index);
-        } else if (sectionIndex == 1) {
-          // TRANSACTIONS: Minimal List Tile Style
-          return TransactionTile(index: index);
-        } else if (sectionIndex == 2) {
-          // INSIGHTS: Grid/Box Style with glowing edges
-          return InsightCard(index: index);
-        } else {
-          // INVESTMENTS: Futuristic Stock/Crypto Tickers
-          return InvestmentTicker(index: index);
-        }
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      sliver: switch (section) {
+        Sections.forYou => SliverGrid.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+            childAspectRatio: 0.8,
+          ),
+          itemCount: kMusicObjects.length,
+          itemBuilder: (context, index) {
+            final musicObject = kMusicObjects[index];
+            return MusicGridCard(musicObject: musicObject);
+          },
+        ),
+        Sections.featured => SliverToBoxAdapter(
+          child: SizedBox(
+            height: 300,
+            child: PageView.builder(
+              itemCount: kMusicObjects.length,
+              itemBuilder: (context, index) {
+                final musicObject = kMusicObjects[index];
+                return MusicGridCard(musicObject: musicObject);
+              },
+            ),
+          ),
+        ),
+        Sections.scenes => SliverList.separated(
+          separatorBuilder: (context, index) => const SizedBox(height: 16),
+          itemCount: kArtistObjects.length,
+          itemBuilder: (context, index) {
+            final artistObject = kArtistObjects[index];
+            return ArtistTileCard(artistObject: artistObject);
+          },
+        ),
+        Sections.voices => SliverGrid.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+            childAspectRatio: 0.8,
+          ),
+          itemCount: kMusicObjects.length,
+          itemBuilder: (context, index) {
+            final musicObject = kMusicObjects[index];
+            return MusicGridCard(musicObject: musicObject);
+          },
+        ),
       },
     );
   }
-}
-
-class _TabBarHeader extends SliverPersistentHeaderDelegate {
-  const _TabBarHeader(this.tabBar);
-  final TabBar tabBar;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return AppBar(
-      backgroundColor: const Color(0xFF050510).withOpacity(0.95), // Glassy dark
-      elevation: 0,
-      shadowColor: Colors.black,
-      surfaceTintColor: Colors.transparent,
-      bottom: tabBar,
-    );
-  }
-
-  @override
-  double get maxExtent => kTabBarHeight;
-
-  @override
-  double get minExtent => kTabBarHeight;
-
-  @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
-      false;
 }
