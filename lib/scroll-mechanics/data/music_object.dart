@@ -11,60 +11,60 @@ class MusicObject {
   final int listeners;
 }
 
-final kMusicObjects = [
+const kMusicObjects = [
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/u2ah9tWTkmk/maxresdefault.jpg',
+    songName: 'Ordinary',
+    artistName: 'Alex Warren',
+    listeners: 64572,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/JQbjS0_ZfJ0/maxresdefault.jpg',
+    songName: 'All the stars',
+    artistName: 'Kendrick Lamar',
+    listeners: 897346,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://images.genius.com/66f08db4c1d9d323ab441ab6c04a034a.1000x1000x1.png',
+    songName: 'DtMF',
+    artistName: 'Bad Bunny',
+    listeners: 764573,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/YQHsXMglC9A/maxresdefault.jpg',
+    songName: 'Hello',
+    artistName: 'Adele',
+    listeners: 43343,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://c.saavncdn.com/336/DECIDE-English-2022-20221205093021-500x500.jpg',
+    songName: 'End of beginning',
+    artistName: 'Djo',
+    listeners: 78658,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/Oa_RSwwpPaA/maxresdefault.jpg',
+    songName: 'Beautiful Things',
+    artistName: 'Benson Boone',
+    listeners: 234234,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/oEeet9t--tI/maxresdefault.jpg',
+    songName: 'Hey there Delilah',
+    artistName: 'Plain White T',
+    listeners: 876543,
   ),
 
   MusicObject(
-    coverArt: 'https://images.unsplash.com/photo-1511485977113-f34c92461ad9?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80',
-    songName: 'Song 1',
-    artistName: 'Artist 1',
-    listeners: 1000,
+    coverArt: 'https://i.ytimg.com/vi/A_MjCqQoLLA/maxresdefault.jpg',
+    songName: 'Hey Jude',
+    artistName: 'The Beatles',
+    listeners: 987654,
   ),
 ];

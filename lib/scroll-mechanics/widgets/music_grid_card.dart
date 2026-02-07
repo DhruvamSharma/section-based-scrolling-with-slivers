@@ -25,6 +25,7 @@ class MusicGridCard extends StatelessWidget {
         children: [
           // Right: Content
           Container(
+            width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
@@ -63,10 +64,12 @@ class MusicGridCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 // Metadata (Likes/Plays)
-                Row(
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
                   children: [
                     Text(
-                      'Now listening: ',
+                      'Now listening:',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
