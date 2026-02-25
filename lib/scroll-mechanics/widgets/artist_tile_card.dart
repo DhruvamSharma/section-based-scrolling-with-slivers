@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/artist_object.dart';
 
 class ArtistTileCard extends StatelessWidget {
-  const ArtistTileCard({super.key, required this.artistObject});
+  const ArtistTileCard({required this.artistObject, super.key});
   final ArtistObject artistObject;
 
   @override
@@ -12,7 +12,7 @@ class ArtistTileCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E1E), // Dark background for card
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: .1)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +52,7 @@ class ArtistTileCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white.withOpacity(0.4),
+                        color: Colors.white.withValues(alpha: .4),
                       ),
                     ),
                   ],

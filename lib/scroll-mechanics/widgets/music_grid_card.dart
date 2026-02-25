@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/music_object.dart';
 
 class MusicGridCard extends StatelessWidget {
-  const MusicGridCard({super.key, required this.musicObject});
+  const MusicGridCard({required this.musicObject, super.key});
   final MusicObject musicObject;
 
   @override
@@ -12,7 +12,7 @@ class MusicGridCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E1E), // Dark background for card
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: .1)),
         image: DecorationImage(
           image: NetworkImage(musicObject.coverArt),
           fit: BoxFit.cover,
@@ -57,7 +57,7 @@ class MusicGridCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.white.withOpacity(0.6), // Lighter white
+                    color: Colors.white.withValues(alpha: 0.6), // Lighter white
                     height: 1.4,
                   ),
                 ),
@@ -72,7 +72,7 @@ class MusicGridCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white.withOpacity(0.4),
+                        color: Colors.white.withValues(alpha: .4),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -81,7 +81,7 @@ class MusicGridCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white.withOpacity(0.4),
+                        color: Colors.white.withValues(alpha: .4),
                       ),
                     ),
                   ],

@@ -11,7 +11,6 @@ class FeaturedCarousal extends StatefulWidget {
 
 class _FeaturedCarousalState extends State<FeaturedCarousal> {
   final PageController _pageController = PageController(
-    initialPage: 0,
     viewportFraction: 0.8,
   );
 

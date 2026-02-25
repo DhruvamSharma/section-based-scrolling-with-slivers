@@ -32,11 +32,11 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
   late TabController tabController;
   final ScrollController scrollController = ScrollController();
   int currentTab = 0;
-  static const double expandedToolbarHeight = 230;
+  // static const double expandedToolbarHeight = 230;
   static const double kCollapsedFixedHeight =
       kTextTabBarHeight * 2 + kToolbarHeight;
-  static const double kExpandedFixedHeight =
-      kTextTabBarHeight * 2 + kToolbarHeight + expandedToolbarHeight;
+  // static const double kExpandedFixedHeight =
+  //     kTextTabBarHeight * 2 + kToolbarHeight + expandedToolbarHeight;
 
   bool isOnScrollLocked = false;
 
@@ -62,7 +62,7 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
 
     var newTab = currentTab;
 
-    final addedHeight = kCollapsedFixedHeight;
+    const addedHeight = kCollapsedFixedHeight;
 
     if (sectionOffsets[3] != null &&
         currentOffset + addedHeight >= sectionOffsets[3]!) {
@@ -122,7 +122,7 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
                       size: 8,
                       color: tab.index == currentTab
                           ? Colors.white
-                          : Colors.white.withOpacity(0.4),
+                          : Colors.white.withValues(alpha: 0.4),
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -130,7 +130,7 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
                       style: TextStyle(
                         color: tab.index == currentTab
                             ? Colors.white
-                            : Colors.white.withOpacity(0.4),
+                            : Colors.white.withValues(alpha: 0.4),
                       ),
                     ),
                   ],
@@ -145,6 +145,8 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
       ),
       body: CustomScrollView(
         controller: scrollController,
+        // anchor: 1,
+        // scrollDirection: Axis.horizontal,
         slivers: [
           SliverMainAxisGroup(
             slivers: [
@@ -155,13 +157,13 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
                 surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
                 elevation: 0,
                 title: const LynoTitleBar(),
-                expandedHeight: expandedToolbarHeight,
-                flexibleSpace: FlexibleSpaceBar(
-                  background: Image.network(
-                    'https://variety.com/wp-content/uploads/2025/05/Alex_Warren-PC_-Jimmy-Fontaine-e1747781408856.jpg',
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                // expandedHeight: expandedToolbarHeight,
+                // flexibleSpace: FlexibleSpaceBar(
+                //   background: Image.network(
+                //     'https://variety.com/wp-content/uploads/2025/05/Alex_Warren-PC_-Jimmy-Fontaine-e1747781408856.jpg',
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
               ),
               SliverPersistentHeader(
                 pinned: true,
@@ -198,36 +200,36 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
               _buildList(Sections.voices),
             ],
           ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 400,
-              child: Image.network(
-                'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-          const SliverToBoxAdapter(
-            child: Center(
-              child: Text(
-                'Music is Life',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 400,
-              child: Image.network(
-                'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
+          // SliverToBoxAdapter(
+          //   child: SizedBox(
+          //     height: 400,
+          //     child: Image.network(
+          //       'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
+          //       fit: BoxFit.contain,
+          //     ),
+          //   ),
+          // ),
+          // const SliverToBoxAdapter(
+          //   child: Center(
+          //     child: Text(
+          //       'Music is Life',
+          //       style: TextStyle(
+          //         fontSize: 24,
+          //         fontWeight: FontWeight.bold,
+          //         color: Colors.white,
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          // SliverToBoxAdapter(
+          //   child: SizedBox(
+          //     height: 400,
+          //     child: Image.network(
+          //       'https://static.vecteezy.com/system/resources/thumbnails/026/987/083/small/continuous-one-line-drawing-abstract-music-note-background-notes-illustration-outline-sketch-of-sound-scribble-hand-drawn-doodle-sketch-minimalism-style-single-line-draw-design-graphic-png.png',
+          //       fit: BoxFit.contain,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -243,6 +245,7 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final startOffset = constraints.precedingScrollExtent;
+        // constraints.rema
         if (sectionOffsets[section.index] != startOffset) {
           sectionOffsets[section.index] = startOffset;
         }
