@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/music_object.dart';
 
-
 class MusicGridCard extends StatelessWidget {
   const MusicGridCard({super.key, required this.musicObject});
   final MusicObject musicObject;

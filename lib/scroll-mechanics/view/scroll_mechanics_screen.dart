@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/artist_object.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/data/music_object.dart';
 import 'package:tabbed_list_scroll/scroll-mechanics/scroll_mechanics.dart';
@@ -63,13 +62,7 @@ class _ScrollMechanicsScreenState extends State<ScrollMechanicsScreen>
 
     var newTab = currentTab;
 
-    final isScrollingDown =
-        scrollController.position.userScrollDirection ==
-        ScrollDirection.reverse;
-
-    final addedHeight = !isScrollingDown
-        ? kExpandedFixedHeight
-        : kCollapsedFixedHeight;
+    final addedHeight = kCollapsedFixedHeight;
 
     if (sectionOffsets[3] != null &&
         currentOffset + addedHeight >= sectionOffsets[3]!) {

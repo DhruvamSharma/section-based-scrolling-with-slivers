@@ -27,7 +27,8 @@ const kMusicObjects = [
   ),
 
   MusicObject(
-    coverArt: 'https://images.genius.com/66f08db4c1d9d323ab441ab6c04a034a.1000x1000x1.png',
+    coverArt:
+        'https://images.genius.com/66f08db4c1d9d323ab441ab6c04a034a.1000x1000x1.png',
     songName: 'DtMF',
     artistName: 'Bad Bunny',
     listeners: 764573,
@@ -41,7 +42,8 @@ const kMusicObjects = [
   ),
 
   MusicObject(
-    coverArt: 'https://c.saavncdn.com/336/DECIDE-English-2022-20221205093021-500x500.jpg',
+    coverArt:
+        'https://c.saavncdn.com/336/DECIDE-English-2022-20221205093021-500x500.jpg',
     songName: 'End of beginning',
     artistName: 'Djo',
     listeners: 78658,

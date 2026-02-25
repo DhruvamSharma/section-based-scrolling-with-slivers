@@ -43,7 +43,7 @@ class ArtistTileCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                
+
                 // Metadata (Likes/Plays)
                 Row(
                   children: [
@@ -62,6 +62,6 @@ class ArtistTileCard extends StatelessWidget {
           ),
         ],
       ),
-    );  
+    );
   }
 }
