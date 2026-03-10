@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tabbed_list_scroll/scroll-mechanics/scroll_mechanics.dart';
+import 'package:tabbed_list_scroll/scroll-mechanics/scroll_mechanics_constants.dart';
 
 class TabBarHeader extends SliverPersistentHeaderDelegate {
   const TabBarHeader({

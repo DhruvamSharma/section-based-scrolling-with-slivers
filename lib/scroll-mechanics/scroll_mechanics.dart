@@ -1,2 +1,12 @@
+export 'scroll_mechanics_constants.dart';
+export 'view/scroll_mechanics_milestone_1.dart';
+export 'view/scroll_mechanics_milestone_2.dart';
+export 'view/scroll_mechanics_milestone_3.dart';
+export 'view/scroll_mechanics_milestone_4.dart';
+export 'view/scroll_mechanics_milestone_5.dart';
 export 'view/scroll_mechanics_screen.dart';
+export 'widgets/bottom_artwork_sliver.dart';
+export 'widgets/section_divider_sliver.dart';
+export 'widgets/section_grid_sliver.dart';
+export 'widgets/section_header_sliver.dart';
 export 'widgets/tab_bar_header.dart';
